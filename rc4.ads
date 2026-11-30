@@ -29,12 +29,14 @@ is
    -- Pseudo-Random Generation Algorithm (PRGA)
    -- Advances the internal state and returns a single pseudo-random byte.
    function Next_Byte (Ctx : in out Context) return Byte
-     with Global => null;
+     with Side_Effects,
+          Global => null;
 
    -- Encrypts or decrypts the input data using the current context state.
    -- Since RC4 is a stream cipher, encryption and decryption are identical (XOR).
    function Process (Ctx : in out Context; Input : in Byte_Array) return Byte_Array
-     with Post => Process'Result'Length = Input'Length,
+     with Side_Effects,
+          Post => Process'Result'Length = Input'Length,
           Global => null;
 
    -- Encrypts or decrypts data in place without allocating a new array.

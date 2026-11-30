@@ -73,17 +73,21 @@ is
 
    function Process (Ctx : in out Context; Input : in Byte_Array) return Byte_Array is
       Output : Byte_Array (Input'Range);
+      K_Byte : Byte;
    begin
       for K in Input'Range loop
-         Output (K) := Input (K) xor Next_Byte (Ctx);
+         K_Byte := Next_Byte (Ctx);
+         Output (K) := Input (K) xor K_Byte;
       end loop;
       return Output;
    end Process;
 
    procedure Process_In_Place (Ctx : in out Context; Data : in out Byte_Array) is
+      K_Byte : Byte;
    begin
       for K in Data'Range loop
-         Data (K) := Data (K) xor Next_Byte (Ctx);
+         K_Byte := Next_Byte (Ctx);
+         Data (K) := Data (K) xor K_Byte;
       end loop;
    end Process_In_Place;
 
